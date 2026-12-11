@@ -25,7 +25,7 @@ Pck3r is a **pure Golang Ubuntu package manager and system utility** designed fo
 ## Build
 
 ```bash
-git clone https://github.com/amzy-0/pck3r.git
+git clone https://github.com/amzy31/pck3r.git
 cd pck3r
 go build -trimpath -ldflags="-s -w" -o pck3r .
 ```
