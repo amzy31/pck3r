@@ -1,87 +1,70 @@
+# Pck3r
 
-# pck3r
-this program created for novice in linux   and this program, can handle almost things in ubuntu and all distributions  based on  debian(package manager : "apt")...
-this program , create by amzy0(M.Amin azimi.K) this program , can change under GPL3 license ...
-you can send me a pull request in github : https"//github.com/amzy-0/pck3r and features will be added to pck3r soon ...
-good luck...
+Pck3r is a **pure Golang Ubuntu package manager and system utility** designed for a fast, simple, and friendly terminal experience.
 
-# logo
+## Features
 
-<pre>
-  尸⼕长㇌尺
-</pre>
+- Install Ubuntu packages with `apt`
+- Remove and purge packages
+- Search Ubuntu repositories
+- Update package lists
+- Upgrade installed packages
+- System upgrade support
+- System information
+- Install common development and desktop tools
+- Interactive terminal interface
+- Package name validation
+- Safe command execution without shell interpolation
 
-# help and  use
+## Requirements
 
-<pre>
------------------------------------------
-|                                       |
-| pck3r : It is a versatile program and |
-|                                       |
-| you avoid using useless commands and  |
-|                                       |
-| it is written for Ubuntu...           |
-|                                       |
------------------------------------------
-</pre>
+- Ubuntu 24.04 or compatible Debian-based distribution
+- Go 1.22+ for building from source
+- `apt` and `sudo`
 
+## Build
 
+```bash
+git clone https://github.com/amzy-0/pck3r.git
+cd pck3r
+go build -trimpath -ldflags="-s -w" -o pck3r .
+```
 
-"install" command :
-    
-    $ pck3r install "somthing" :
-    {
-            nodejs,
-            python3pip,
-            java,
-            wine,
-            ohmyzsh,
-            or ...
-    }
+## Install
 
-"clear" command :
-    
-    $ pck3r clear:
-    {clear your terminal }
+```bash
+sudo install -m 755 pck3r /usr/local/bin/pck3r
+```
 
-"iso" command : 
-    
-    $ pck3r iso 32/64  "somthing":
-    {
-        mint,
-        fedora,
-        gentoo,
-        or ...
-    }
+Run:
 
-"dwn" command :
-    
-    $ pck3r dwn "https/http://somthing"
-    {dwn is downloader for pck3r }
+```bash
+pck3r
+```
 
-"sys" command : 
-    
-    $ pck3r sys update 
-    (update your oprating system)
-    
-    $ pck3r sys upgrade
-    (upgrade your oprating system)
-    
-    $ pck3r updgr
-    (both, update and upgrade (full upgrade))
+## Package Management
 
+Pck3r provides an interactive interface for common Ubuntu package operations:
 
-# install pck3r  global 
+- Install packages
+- Remove packages
+- Purge packages
+- Search packages
+- Update repositories
+- Upgrade the system
 
+The underlying Ubuntu package management system remains `apt`, while Pck3r provides a convenient Go-based interface around it.
 
-$ cd install-pck3r-ubuntu/
+## System Tools
 
-$ ./installer
+Pck3r can also provide installation helpers for commonly used tools and environments, including development runtimes, desktop utilities, Wine, and shell utilities.
 
+## Security
 
-# update pck3r 
+Pck3r executes system commands using Go's process APIs and passes arguments directly rather than constructing commands through an interactive shell. Administrative operations use `sudo` where required.
 
+Always review package names and commands before granting administrative privileges.
 
-$ cd updator/
+## License
 
-$ ./updator
+GPL-3.0. See [LICENSE](LICENSE) for the full license text.
