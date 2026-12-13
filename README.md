@@ -33,7 +33,7 @@ go build -trimpath -ldflags="-s -w" -o pck3r .
 ## Install
 
 ```bash
-sudo install -m 755 pck3r /usr/local/bin/pck3r
+make install 
 ```
 
 Run:
